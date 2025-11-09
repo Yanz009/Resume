@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SIMULASI: Ransomware Awareness</title>
+  <style>
+    :root{
+      --bg:#0b0b0f; --card:#111216; --accent:#e71d36; --muted:#bfc3c7;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background: radial-gradient(circle at 10% 10%, #071026 0%, #020205 60%);
+      color: #fff;
+    }
+    .container{
+      width:920px; max-width:95%; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      border-radius:12px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); overflow:hidden;
+      display:flex; gap:0;
+    }
+    .left{
+      flex:1.1; padding:32px; background:linear-gradient(180deg, rgba(231,29,54,0.04), transparent);
+    }
+    .right{ flex:.9; padding:24px; background:var(--card); }
+    h1{ margin:0 0 8px; font-size:28px; letter-spacing:0.4px; }
+    p.lead{ color:var(--muted); margin:0 0 18px; }
+    .badge{ display:inline-block; padding:6px 10px; background:rgba(231,29,54,0.12); color:var(--accent); border-radius:999px; font-weight:600; margin-bottom:14px; }
+    .countdown{ font-size:44px; font-weight:700; margin:8px 0 18px; color:var(--accent); }
+    .actions{ display:flex; gap:10px; margin-top:18px; }
+    button{ padding:10px 14px; border-radius:8px; border:0; cursor:pointer; font-weight:600; }
+    .btn-primary{ background:var(--accent); color:#fff; }
+    .btn-ghost{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.04); }
+    ul{ margin:10px 0 0; color:var(--muted); line-height:1.5; }
+    .note{ font-size:13px; color:#f6e9e9; opacity:0.9; margin-top:8px; }
+    .secure-list{ list-style:disc; margin-left:18px; }
+    footer{ margin-top:12px; font-size:13px; color:var(--muted); }
+    .danger{ color: #ffc9c9; font-weight:700; }
+    .logo{ font-weight:800; letter-spacing:0.6px; color: #fff; font-size:18px; display:inline-block; margin-bottom:12px; }
+    .steps{ background:rgba(255,255,255,0.02); padding:12px; border-radius:8px; margin-top:12px; }
+    .info{ font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container" role="region" aria-label="Simulasi Ransomware">
+    <div class="left" aria-hidden="false">
+      <div class="logo">SIM-AWARE</div>
+      <div class="badge">SIMULASI — TIDAK BAHAYA</div>
+      <h1>Data Anda Telah "Tersegel"</h1>
+      <p class="lead">Ini adalah tampilan simulasi untuk latihan kesadaran keamanan. Halaman ini <strong>tidak</strong> mengenkripsi file atau mengubah sistem apa pun.</p>
+
+      <div class="countdown" id="countdown">72:00:00</div>
+      <div class="note">Timer simulasi — hanya untuk mengilustrasikan urgensi sosial yang sering digunakan oleh pelaku nyata.</div>
+
+      <div class="actions">
+        <button class="btn-primary" id="getHelp">Lihat Langkah Pemulihan</button>
+        <button class="btn-ghost" id="report">Laporkan & Edukasi</button>
+      </div>
+
+      <div class="steps" id="steps" style="display:none;">
+        <h3 style="margin:0 0 8px">Langkah Aman (Panduan Singkat)</h3>
+        <ol style="color:var(--muted); margin:0 0 8px; padding-left:18px;">
+          <li>Jangan bayar atau menanggapi pesan bernada ancaman.</li>
+          <li>Putuskan koneksi jaringan perangkat yang dicurigai.</li>
+          <li>Gunakan cadangan (backup) terbaru untuk pemulihan data.</li>
+          <li>Laporkan ke tim TI / Forensik digital dan pihak berwenang setempat.</li>
+        </ol>
+        <div class="info">Materi ini untuk pelatihan. Hubungi tim keamanan internal untuk latihan lebih lanjut.</div>
+      </div>
+
+      <footer>Simulasi dibuat untuk tujuan pelatihan — tidak ada tindakan teknis berbahaya yang dilakukan.</footer>
+    </div>
+
+    <div class="right" aria-hidden="false">
+      <h3 style="margin-top:0">Apa yang harus diketahui</h3>
+      <p class="info">
+        Ransomware sungguhan berusaha mengenkripsi file dan menuntut tebusan. Latihan seperti ini membantu staf mengenali tanda — tanda (ancaman, social engineering, email berbahaya).
+      </p>
+
+      <h4 style="margin-top:12px">Checklist respons cepat</h4>
+      <ul class="secure-list">
+        <li>Isolasi mesin yang terpengaruh.</li>
+        <li>Cabut backup yang terhubung jika terinfeksi.</li>
+        <li>Jangan hubungi nomor/tautan yang tercantum dalam ancaman.</li>
+        <li>Hubungi tim keamanan siber / vendor antivirus.</li>
+      </ul>
+
+      <h4 style="margin-top:12px">Sumber daya belajar</h4>
+      <ul style="color:var(--muted);">
+        <li>Pelatihan phishing / awareness internal</li>
+        <li>Simulasi backup & recovery</li>
+        <li>Pembaruan OS & patching rutin</li>
+      </ul>
+
+      <div style="margin-top:16px;">
+        <strong class="danger">Penting:</strong> Jika ini bukan simulasi, segera hubungi pihak berwenang dan tim TI.
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:8px;">
+        <button class="btn-primary" id="downloadChecklist">Unduh Checklist (PDF)</button>
+        <button class="btn-ghost" id="moreInfo">Informasi Lengkap</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- SAFE: only UI behaviors, no file system / encryption ----------
+    // countdown just visual (hrs:mins:secs)
+    (function(){
+      const display = document.getElementById('countdown');
+      let seconds = 72 * 3600; // 72 hours
+      function fmt(s){
+        const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+        return [h,m,sec].map(n=>String(n).padStart(2,'0')).join(':');
+      }
+      display.textContent = fmt(seconds);
+      setInterval(()=>{
+        if (seconds>0){ seconds--; display.textContent = fmt(seconds); }
+      }, 1000);
+
+      document.getElementById('getHelp').addEventListener('click', ()=> {
+        document.getElementById('steps').style.display = 'block';
+        document.getElementById('steps').scrollIntoView({behavior:'smooth'});
+      });
+
+      document.getElementById('report').addEventListener('click', ()=> {
+        alert("Laporkan insiden ini ke tim keamanan internal Anda. (Ini hanya simulasi.)");
+      });
+
+      document.getElementById('downloadChecklist').addEventListener('click', ()=> {
+        // create a small text file for download (safe)
+        const text = [
+          "Checklist Respons Ransomware - Simulasi",
+          "",
+          "1) Isolasi mesin yang terpengaruh",
+          "2) Cabut backup yang terhubung",
+          "3) Jangan bayar atau menghubungi pelaku",
+          "4) Hubungi tim TI & pihak berwenang",
+          "",
+          "Dokumentasi: catat waktu dan tindakan yang diambil."
+        ].join("\\n");
+        const blob = new Blob([text], {type:'text/plain'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'ransomware-checklist-sim.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('moreInfo').addEventListener('click', ()=> {
+        window.open('https://www.cert.org/', '_blank');
+      });
+    })();
+  </script>
+</body>
+</html>
